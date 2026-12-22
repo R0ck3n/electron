@@ -13,11 +13,13 @@ Petite application Electron écrite pour apprendre l'outil : une page de connexi
 Il faut Git et Node.js (version utilisée ici : 22.23).
 
 ```bash
-git clone <url du dépôt>
+git clone -c core.autocrlf=false https://github.com/R0ck3n/electron.git hello-admin
 cd hello-admin
 npm install
 npm run dev
 ```
+
+`core.autocrlf=false` garde les fins de ligne LF attendues par Prettier.
 
 `node_modules` et `out` ne sont pas versionnés : `npm install` recrée le premier,
 `npm run dev` ou `npm run build` le second.
