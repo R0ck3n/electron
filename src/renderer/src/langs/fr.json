@@ -1,0 +1,14 @@
+{
+  "login": {
+    "title": "Connexion",
+    "id": "Identifiant",
+    "password": "Mot de passe"
+  },
+  "button": {
+    "login": "Connexion",
+    "validate": "Valider"
+  },
+  "error": {
+    "badlogin": "Mauvais identifiants"
+  }
+}

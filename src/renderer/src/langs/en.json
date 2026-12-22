@@ -1,0 +1,14 @@
+{
+  "login": {
+    "title": "Login",
+    "id": "Username",
+    "password": "password"
+  },
+  "button": {
+    "login": "login",
+    "validate": "submit"
+  },
+  "error": {
+    "badlogin": "Bad credentials"
+  }
+}

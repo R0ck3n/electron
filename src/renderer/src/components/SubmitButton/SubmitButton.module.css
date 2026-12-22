@@ -1,0 +1,21 @@
+.buttonSubmit {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius-small);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.buttonSubmit:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.buttonSubmit:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

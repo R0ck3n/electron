@@ -1,0 +1,8 @@
+.card {
+  width: 320px;
+  padding: 28px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
