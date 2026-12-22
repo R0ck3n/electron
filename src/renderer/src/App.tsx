@@ -1,21 +1,11 @@
-import { useTranslation } from 'react-i18next'
-
-import Card from './components/Card/Card'
-import LoginForm from './components/LoginForm/LoginForm'
-import Title from './components/Title/Title'
+import { useState } from 'react'
+import LoginPage from './pages/LoginPage/LoginPage'
+import HomePage from './pages/HomePage/HomePage'
 
 function App(): React.JSX.Element {
-  const { t } = useTranslation()
-  return (
-    <main>
-      <section>
-        <Card>
-          <Title title={t('login.title')} />
-          <LoginForm />
-        </Card>
-      </section>
-    </main>
-  )
+  const [user, setUser] = useState('')
+
+  return <main>{!user ? <LoginPage onLogin={setUser} /> : <HomePage user={user} />}</main>
 }
 
 export default App

@@ -10,5 +10,9 @@
   },
   "error": {
     "badlogin": "Mauvais identifiants"
+  },
+  "home": {
+    "welcome": "Bonjour {{name}} vous êtes le meilleur !",
+    "logout": "Déconnexion"
   }
 }

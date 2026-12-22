@@ -10,5 +10,9 @@
   },
   "error": {
     "badlogin": "Bad credentials"
+  },
+  "home": {
+    "welcome": "Hello {{name}}, you are the best!",
+    "logout": "Log out"
   }
 }

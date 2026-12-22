@@ -6,11 +6,11 @@ import TextField from '../TextField/TextField'
 import PassField from '../PassField/PassField'
 import TextModal from '../TextModal/TextModal'
 
-type LoginFormProps =
-  onLogin: (username: string) => void,
+type LoginFormProps = {
+  onLogin: (username: string) => void
 }
 
-function LoginForm({onLogin} :LoginFormProps): React.JSX.Element {
+function LoginForm({ onLogin }: LoginFormProps): React.JSX.Element {
   const { t } = useTranslation()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -20,7 +20,8 @@ function LoginForm({onLogin} :LoginFormProps): React.JSX.Element {
     e.preventDefault()
     if (username === 'admin' && password === 'admin') {
       setError('')
-      onLogin({username})
+      onLogin(username)
+      return
     }
     setError('error.badlogin')
   }
