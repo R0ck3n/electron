@@ -5,7 +5,11 @@ import HomePage from './pages/HomePage/HomePage'
 function App(): React.JSX.Element {
   const [user, setUser] = useState('')
 
-  return <main>{!user ? <LoginPage onLogin={setUser} /> : <HomePage user={user} />}</main>
+  return (
+    <main>
+      {!user ? <LoginPage onLogin={setUser} /> : <HomePage user={user} onLogout={setUser} />}
+    </main>
+  )
 }
 
 export default App

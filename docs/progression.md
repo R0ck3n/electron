@@ -1,6 +1,6 @@
 # Progression
 
-Mise à jour : 22/12/2026. Cocher les cases au fil de l'eau et committer avec le code.
+Mise à jour : 23/12/2026. Cocher les cases au fil de l'eau et committer avec le code.
 
 ## Fait
 
@@ -9,32 +9,28 @@ Mise à jour : 22/12/2026. Cocher les cases au fil de l'eau et committer avec le
 - [x] Exercice 3a : composants `Title`, `Card`, `TextField`, `PassField`, `SubmitButton`,
       CSS Modules, traductions fr/en avec i18next
 - [x] Exercice 3b : champs contrôlés, `handleSubmit`, modale d'erreur `TextModal` avec variantes
+- [x] Exercice 3c : `LoginPage`, `HomePage`, composant `Button`, `App` choisit la page selon
+      l'utilisateur connecté, déconnexion
 
-## En cours : exercice 3c
+## En cours : exercice 4
 
-L'énoncé est dans [exercices.md](exercices.md#exercice-3c--de-la-connexion-à-la-page-daccueil).
+La vérification des identifiants passe dans le main, via IPC. L'énoncé est dans
+[exercices.md](exercices.md#exercice-4--la-vérification-passe-dans-le-main-ipc).
 
-- [ ] Étape 1 : prop `onLogin` dans `LoginForm` (commencée)
-- [ ] Étape 2 : `LoginPage`
-- [ ] Étape 3 : `HomePage` et composant `Button`
-- [ ] Étape 4 : `App` choisit la page
+- [ ] Étape 1 : le contrat `src/shared/api.ts`
+- [ ] Étape 2 : le main répond (`src/main/auth.ts`)
+- [ ] Étape 3 : le preload expose l'API
+- [ ] Étape 4 : le renderer appelle l'API
 
 ### Reprendre ici
 
-L'étape 1 est à moitié écrite et `npm run typecheck` échoue. Dans
-`src/renderer/src/components/LoginForm/LoginForm.tsx` :
+L'app fonctionne avec `admin` / `admin` vérifié dans `LoginForm`. Le typecheck et le lint
+passent.
 
-1. le type `LoginFormProps` n'a pas son accolade ouvrante après le `=` ;
-2. `onLogin({username})` envoie un objet, alors que la prop attend une chaîne ;
-3. après une connexion réussie, la fonction continue jusqu'à `setError('error.badlogin')`.
-   Il manque un `return` ou un `else`.
-
-`App` n'envoie pas encore `onLogin` à `LoginForm`. TypeScript le signalera une fois ces trois
-points corrigés, et les étapes 2 et 4 règlent cette erreur.
+Avant l'étape 1, faire les deux finitions marquées « avant l'exercice 4 » ci-dessous.
 
 ## À venir
 
-- [ ] Exercice 4 : vérifier les identifiants dans le main, via IPC
 - [ ] Exercice 5 : stocker les utilisateurs dans SQLite
 - [ ] Exercice 6 : finitions et installeur
 - [ ] Bonus
@@ -48,5 +44,8 @@ points corrigés, et les étapes 2 et 4 règlent cette erreur.
 - [ ] `LoginForm` : retirer les placeholders qui répètent les labels
 - [ ] `en.json` : majuscules à « password », « login » et « submit »
 - [ ] `i18n.ts` : ajouter `export default i18n`, utile pour changer de langue
-- [ ] `package.json` : `"dev": "electron-vite dev --watch"`, pour relancer l'app quand le main
-      ou le preload change (nécessaire à partir de l'exercice 4)
+- [ ] `Button` : ajouter `type="button"`, pour ne pas envoyer un formulaire qui le contiendrait
+- [ ] Avant l'exercice 4, `package.json` : `"dev": "electron-vite dev --watch"`, pour relancer
+      l'app quand le main ou le preload change
+- [ ] Avant l'exercice 4, `HomePage` : `onLogout: () => void`, et `onLogout={() => setUser('')}`
+      dans `App`
