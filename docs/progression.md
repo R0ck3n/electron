@@ -1,6 +1,6 @@
 # Progression
 
-Mise à jour : 23/12/2026. Cocher les cases au fil de l'eau et committer avec le code.
+Mise à jour : 24/12/2026. Cocher les cases au fil de l'eau et committer avec le code.
 
 ## Fait
 
@@ -17,17 +17,19 @@ Mise à jour : 23/12/2026. Cocher les cases au fil de l'eau et committer avec le
 La vérification des identifiants passe dans le main, via IPC. L'énoncé est dans
 [exercices.md](exercices.md#exercice-4--la-vérification-passe-dans-le-main-ipc).
 
-- [ ] Étape 1 : le contrat `src/shared/api.ts`
-- [ ] Étape 2 : le main répond (`src/main/auth.ts`)
-- [ ] Étape 3 : le preload expose l'API
+- [x] Étape 1 : le contrat `src/shared/api.ts`
+- [x] Étape 2 : le main répond (`src/main/auth.ts`)
+- [x] Étape 3 : le preload expose l'API
 - [ ] Étape 4 : le renderer appelle l'API
 
 ### Reprendre ici
 
-L'app fonctionne avec `admin` / `admin` vérifié dans `LoginForm`. Le typecheck et le lint
-passent.
+Le main répond sur `auth:login`, `auth:current-user` et `auth:logout`, et `window.api` donne accès
+à ces trois méthodes. Le formulaire ne s'en sert pas encore : `LoginForm` compare toujours les
+champs à `admin` lui-même. C'est l'objet de l'étape 4.
 
-Avant l'étape 1, faire les deux finitions marquées « avant l'exercice 4 » ci-dessous.
+Pour essayer l'API, lancer `npm run dev` et taper dans la console (F12) :
+`await window.api.login('admin', 'admin')`.
 
 ## À venir
 
@@ -45,7 +47,7 @@ Avant l'étape 1, faire les deux finitions marquées « avant l'exercice 4 » ci
 - [ ] `en.json` : majuscules à « password », « login » et « submit »
 - [ ] `i18n.ts` : ajouter `export default i18n`, utile pour changer de langue
 - [ ] `Button` : ajouter `type="button"`, pour ne pas envoyer un formulaire qui le contiendrait
-- [ ] Avant l'exercice 4, `package.json` : `"dev": "electron-vite dev --watch"`, pour relancer
-      l'app quand le main ou le preload change
-- [ ] Avant l'exercice 4, `HomePage` : `onLogout: () => void`, et `onLogout={() => setUser('')}`
+- [ ] `preload/index.ts` : importer `ipcRenderer` depuis `electron`, avec `contextBridge`
+- [ ] `preload/index.d.ts` : importer `Api` depuis `../shared/api`, comme dans `index.ts`
+- [ ] Pendant l'étape 4, `HomePage` : `onLogout: () => void`, et `onLogout={() => setUser('')}`
       dans `App`
