@@ -2,6 +2,7 @@ import { app, shell, BrowserWindow } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import { registerAuthHandlers } from './auth'
+import { initDb } from './db'
 
 function createWindow(): void {
   // Create the browser window.
@@ -48,7 +49,7 @@ app.whenReady().then(() => {
   app.on('browser-window-created', (_, window) => {
     optimizer.watchWindowShortcuts(window)
   })
-
+  initDb()
   registerAuthHandlers()
   createWindow()
 

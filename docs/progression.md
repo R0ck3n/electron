@@ -19,18 +19,33 @@ Mise à jour : 24/12/2026. Cocher les cases au fil de l'eau et committer avec le
 Les utilisateurs passent dans une base SQLite, avec un mot de passe haché. L'énoncé est dans
 [exercices.md](exercices.md#exercice-5--sqlite).
 
-- [ ] Étape 1 : installer `better-sqlite3`
-- [ ] Étape 2 : ouvrir la base (`src/main/db.ts`)
-- [ ] Étape 3 : hacher le mot de passe
-- [ ] Étape 4 : brancher `checkLogin` sur `auth:login`
+- [x] Étape 1 : installer `better-sqlite3`
+- [x] Étape 2 : ouvrir la base (`src/main/db.ts`)
+- [x] Étape 3 : hacher le mot de passe
+- [ ] Étape 4 : brancher la base
+  - [x] `initDb()` crée l'utilisateur `admin` si la table est vide
+  - [ ] `checkLogin(username, password)` dans `db.ts`
+  - [ ] `auth:login` appelle `checkLogin`
 
 ### Reprendre ici
 
-Le formulaire appelle `window.api.login`, et c'est `src/main/auth.ts` qui compare les
-identifiants à `admin` / `admin`, écrits en clair. La connexion survit à Ctrl+R, mais pas à la
-fermeture de l'app. Le typecheck et le lint passent.
+La base contient l'utilisateur `admin`, avec un mot de passe haché. La connexion ne s'en sert pas
+encore : `src/main/auth.ts` compare toujours les identifiants à `admin` / `admin`, écrits en
+clair. Le typecheck et le lint passent.
 
-Commencer par l'étape 1 de l'exercice 5.
+1. Dans `db.ts`, écrire `checkLogin` : chercher l'utilisateur avec
+   `SELECT username, password_hash, salt FROM users WHERE username = ?`, puis renvoyer son nom si
+   `verifyPassword(password, user.salt, user.password_hash)` répond `true`, sinon `null`.
+2. Dans `auth.ts`, garder le contrôle des `typeof`, appeler `checkLogin`, ranger le résultat dans
+   `currentUser` s'il n'est pas `null`, et le renvoyer.
+
+Pour regarder la base depuis Git Bash (installer l'outil avec `winget install SQLite.SQLite`) :
+
+```bash
+sqlite3 -box "$APPDATA/hello-admin/hello-admin.db" "SELECT * FROM users;"
+```
+
+La base n'est pas dans Git : sur un autre PC, elle est créée au premier démarrage.
 
 ## À venir
 
