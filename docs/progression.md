@@ -11,35 +11,34 @@ Mise à jour : 24/12/2026. Cocher les cases au fil de l'eau et committer avec le
 - [x] Exercice 3b : champs contrôlés, `handleSubmit`, modale d'erreur `TextModal` avec variantes
 - [x] Exercice 3c : `LoginPage`, `HomePage`, composant `Button`, `App` choisit la page selon
       l'utilisateur connecté, déconnexion
+- [x] Exercice 4 : contrat `Api` partagé, vérification des identifiants dans le main, preload
+      limité à trois méthodes, connexion conservée après un rechargement de la page
 
-## En cours : exercice 4
+## En cours : exercice 5
 
-La vérification des identifiants passe dans le main, via IPC. L'énoncé est dans
-[exercices.md](exercices.md#exercice-4--la-vérification-passe-dans-le-main-ipc).
+Les utilisateurs passent dans une base SQLite, avec un mot de passe haché. L'énoncé est dans
+[exercices.md](exercices.md#exercice-5--sqlite).
 
-- [x] Étape 1 : le contrat `src/shared/api.ts`
-- [x] Étape 2 : le main répond (`src/main/auth.ts`)
-- [x] Étape 3 : le preload expose l'API
-- [ ] Étape 4 : le renderer appelle l'API
+- [ ] Étape 1 : installer `better-sqlite3`
+- [ ] Étape 2 : ouvrir la base (`src/main/db.ts`)
+- [ ] Étape 3 : hacher le mot de passe
+- [ ] Étape 4 : brancher `checkLogin` sur `auth:login`
 
 ### Reprendre ici
 
-Le main répond sur `auth:login`, `auth:current-user` et `auth:logout`, et `window.api` donne accès
-à ces trois méthodes. Le formulaire ne s'en sert pas encore : `LoginForm` compare toujours les
-champs à `admin` lui-même. C'est l'objet de l'étape 4.
+Le formulaire appelle `window.api.login`, et c'est `src/main/auth.ts` qui compare les
+identifiants à `admin` / `admin`, écrits en clair. La connexion survit à Ctrl+R, mais pas à la
+fermeture de l'app. Le typecheck et le lint passent.
 
-Pour essayer l'API, lancer `npm run dev` et taper dans la console (F12) :
-`await window.api.login('admin', 'admin')`.
+Commencer par l'étape 1 de l'exercice 5.
 
 ## À venir
 
-- [ ] Exercice 5 : stocker les utilisateurs dans SQLite
 - [ ] Exercice 6 : finitions et installeur
 - [ ] Bonus
 
 ## Petites finitions en attente
 
-- [ ] `handleSubmit` : `React.ChangeEvent` à remplacer par `React.SubmitEvent<HTMLFormElement>`
 - [ ] `TextModal` : renommer la prop `handleClick` en `onClose`, et `handlemodal` en
       `handleCloseModal` dans `LoginForm`
 - [ ] `LoginForm` : `useState<string | null>(null)` pour `error`
@@ -49,5 +48,3 @@ Pour essayer l'API, lancer `npm run dev` et taper dans la console (F12) :
 - [ ] `Button` : ajouter `type="button"`, pour ne pas envoyer un formulaire qui le contiendrait
 - [ ] `preload/index.ts` : importer `ipcRenderer` depuis `electron`, avec `contextBridge`
 - [ ] `preload/index.d.ts` : importer `Api` depuis `../shared/api`, comme dans `index.ts`
-- [ ] Pendant l'étape 4, `HomePage` : `onLogout: () => void`, et `onLogout={() => setUser('')}`
-      dans `App`

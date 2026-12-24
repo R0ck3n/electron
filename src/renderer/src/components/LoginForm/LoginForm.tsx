@@ -16,14 +16,15 @@ function LoginForm({ onLogin }: LoginFormProps): React.JSX.Element {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
-  function handleSubmit(e: React.ChangeEvent): void {
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>): Promise<void> {
     e.preventDefault()
-    if (username === 'admin' && password === 'admin') {
+    const user = await window.api.login(username, password)
+    if (!user) {
+      setError('error.badlogin')
+    } else {
       setError('')
-      onLogin(username)
-      return
+      onLogin(user)
     }
-    setError('error.badlogin')
   }
 
   function handlemodal(): void {
